@@ -4259,56 +4259,62 @@
   {
     "plant_id": "hydrangea_01",
     "basic_info": {
-      "name": "八仙花",
+      "name": "绣球",
       "aliases": [
-        "绣球花",
-        "紫阳花"
+        "八仙花",
+        "紫阳花",
+        "粉团花"
       ],
       "scientific_name": "Hydrangea macrophylla (Thunb.) Ser.",
       "family": "绣球花科",
       "genus": "绣球属",
-      "plant_type": "落叶灌木，株高 1–2 米，叶对生卵形，伞房状聚伞花序顶生球形，花色随土壤 pH 变化。",
-      "garden_fit_tag": "庭院夏花绣球",
-      "difficulty_level": "中等（需酸性土与充足水分）",
-      "toxicity": "全株含八仙花苷，有毒，误食致呕吐腹泻。"
+      "plant_type": "落叶灌木，球形伞房花序，花色随土壤 pH 变化（酸性偏蓝、碱性偏粉）。",
+      "garden_fit_tag": "庭院花灌木",
+      "difficulty_level": "容易（喜半阴，怕暴晒与缺水）",
+      "toxicity": "全株含氰苷，误食致腹痛呕吐；对猫狗有毒。"
     },
     "media": {
       "cover_image": {
         "url": "./images/hydrangea_main.jpg",
-        "caption": "八仙花主图"
+        "caption": "绣球主图"
       },
       "gallery": []
     },
     "environment_requirements": {
       "light": {
-        "description": "喜半阴，忌强光直射，每天 2–3 小时柔和光照。",
-        "ideal_location": "东向或北向阳台、庭院疏荫处。"
+        "description": "半阴环境，上午光照、午后遮阴最佳；盛夏强光会灼伤叶片。",
+        "ideal_location": "院子东侧、树下、北阳台，避开正午西晒。"
       },
       "watering": {
-        "strategy": "见干见湿，喜水怕旱",
-        "actionable_steps": "1) 生长期保持土壤湿润；2) 夏季早晚补水；3) 冬季减水。",
-        "humidity_warning": "喜湿润怕干旱，干燥叶片易蔫，忌积水。"
+        "strategy": "喜湿，保持土壤湿润",
+        "actionable_steps": "1) 表土干即浇透，夏季每日一次；2) 高温时早晚各浇一次；3) 花芽分化期不可缺水。",
+        "humidity_warning": "叶片大蒸发快，缺水即萎蔫；但盆底忌积水烂根。"
       },
       "temperature": {
         "optimal_range": "15–25℃",
-        "min_limit": "耐寒较强，耐 -8℃，盆栽冬季需入室。"
+        "min_limit": "-5℃ 以上可露地越冬，盆栽 0℃ 以下需移入室内。"
       }
     },
     "care_and_maintenance": {
-      "fertilization": "生长期每 2 周一次稀薄液肥，花色可通过施硫酸铝调蓝。",
-      "repotting_and_soil": "疏松肥沃排水好的酸性壤土，pH 4.5–6.5。",
-      "pruning": "花后修剪整形；冬季修剪老枝。"
+      "fertilization": "春季萌芽后每 2 周一次复合肥；调蓝可在酸性土中加硫酸铝，调粉加石灰。",
+      "repotting_and_soil": "肥沃疏松的微酸性壤土，pH 5.0–6.5 偏蓝，7.0 以上偏粉。",
+      "pruning": "老枝开花品种花后轻剪，仅剪残花；无尽夏类可重剪，春季前完成。"
     },
     "troubleshooting": [
       {
-        "symptom": "花色不蓝",
-        "cause": "土壤 pH 过高",
-        "solution": "施硫酸铝降低 pH。"
+        "symptom": "整株突然萎蔫",
+        "cause": "缺水或根系受损",
+        "solution": "立即浇透水并遮阴，检查盆底是否积水。"
       },
       {
-        "symptom": "叶片萎蔫",
-        "cause": "缺水或暴晒",
-        "solution": "及时浇水，适当遮阴。"
+        "symptom": "叶片发黄脉绿",
+        "cause": "土壤偏碱缺铁",
+        "solution": "浇灌硫酸亚铁 1000 倍液，改用酸性土。"
+      },
+      {
+        "symptom": "花球变小或不开花",
+        "cause": "修剪过重或光照不足",
+        "solution": "保留老枝花芽，增加上午光照。"
       }
     ]
   },
@@ -12091,6 +12097,563 @@
         "symptom": "白锦斑块变绿变淡",
         "cause": "光照不足或氮肥过多",
         "solution": "增加散射光，减少氮肥。"
+      }
+    ]
+  },
+  {
+    "plant_id": "begonia_uto_hybrid_01",
+    "basic_info": {
+      "name": "乌头杂秋海棠",
+      "aliases": [
+        "乌头杂",
+        "乌头杂交秋海棠",
+        "观叶秋海棠"
+      ],
+      "scientific_name": "Begonia × hybrida 'Uto'（秋海棠杂交园艺品种）",
+      "family": "秋海棠科",
+      "genus": "秋海棠属",
+      "plant_type": "多年生草本观叶观花植物，叶形奇特、叶面有斑纹与绒光，株型低矮丛生。",
+      "garden_fit_tag": "室内观叶观花",
+      "difficulty_level": "中等（怕闷湿、忌积水）",
+      "toxicity": "全株含草酸钙，误食致口腔刺痛、呕吐；对猫狗有毒，修剪后洗手。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/begonia_uto_hybrid_main.jpg",
+        "caption": "乌头杂秋海棠主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "明亮散射光，忌强光直射；光线过弱叶色暗淡、斑纹变淡。",
+        "ideal_location": "室内东向或北向窗台、客厅明亮处，避免空调直吹。"
+      },
+      "watering": {
+        "strategy": "见干见湿，盆土表面干 2cm 浇透",
+        "actionable_steps": "1) 表土干 2cm 浇透；2) 浇水沿盆边避免淋叶心；3) 冬季减少频次，保持微干。",
+        "humidity_warning": "喜高湿（50–70%），但叶面积水易生斑腐；闷热不通风易发灰霉。"
+      },
+      "temperature": {
+        "optimal_range": "18–26℃",
+        "min_limit": "10℃ 以下停止生长，5℃ 以下易冻伤。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "生长期每 2 周一次稀薄液肥（氮磷钾均衡），花前补磷钾，冬季停肥。",
+      "repotting_and_soil": "疏松透气的泥炭基质：泥炭:珍珠岩:树皮=5:3:2，盆底垫陶粒，每年春季换盆一次。",
+      "pruning": "花后剪除残花与老叶，徒长枝短截促分枝。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "叶面出现水渍状褐斑",
+        "cause": "叶心积水或通风不良",
+        "solution": "停止喷叶，加强通风，剪除病叶并喷施多菌灵。"
+      },
+      {
+        "symptom": "叶色变淡斑纹消失",
+        "cause": "光照不足",
+        "solution": "移至明亮散射光处。"
+      },
+      {
+        "symptom": "叶片边缘焦枯",
+        "cause": "空气过干或施肥过量",
+        "solution": "提高湿度，清水冲淋盆土稀释肥分。"
+      }
+    ]
+  },
+  {
+    "plant_id": "oriental_lily_01",
+    "basic_info": {
+      "name": "香水百合",
+      "aliases": [
+        "东方百合",
+        "香水百合花",
+        "卡萨布兰卡"
+      ],
+      "scientific_name": "Lilium Oriental Hybrids（东方百合杂交群）",
+      "family": "百合科",
+      "genus": "百合属",
+      "plant_type": "多年生球根花卉，花大洁白芳香，花被片反卷，是切花与庭院常用百合。",
+      "garden_fit_tag": "球根香花",
+      "difficulty_level": "中等（喜冷凉，怕积水烂球）",
+      "toxicity": "对猫有剧毒（少量花粉或叶片即可致肾衰竭）；人误食鳞茎致呕吐。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/oriental_lily_main.jpg",
+        "caption": "香水百合主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "全日照至半阴，每天 6 小时以上光照，忌闷热。",
+        "ideal_location": "院子向阳处、南向阳台，盆栽置于通风良好处。"
+      },
+      "watering": {
+        "strategy": "见干见湿，宁干勿湿",
+        "actionable_steps": "1) 表土干 3cm 浇透；2) 出芽后保持微湿，花期不可缺水；3) 花后逐渐减水促球根成熟。",
+        "humidity_warning": "极怕积水，盆土长期潮湿球根必烂；高温高湿易发灰霉。"
+      },
+      "temperature": {
+        "optimal_range": "15–25℃",
+        "min_limit": "耐寒约 -10℃，盆栽需防冻。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "出芽后每 2 周一次磷钾肥，花后补钾促球，忌浓肥烧根。",
+      "repotting_and_soil": "疏松排水良好的沙质壤土，深植（覆土为球高 2–3 倍），盆底垫厚陶粒。",
+      "pruning": "花后只剪残花不剪叶，保留茎叶光合养球，待自然枯黄再剪。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "花苞发黄脱落",
+        "cause": "浇水过多或光照不足",
+        "solution": "控水、增加光照，检查球根是否腐烂。"
+      },
+      {
+        "symptom": "叶片出现褐色斑点",
+        "cause": "灰霉病（高湿）",
+        "solution": "加强通风，剪除病叶，喷施百菌清。"
+      },
+      {
+        "symptom": "植株徒长倒伏",
+        "cause": "光照不足或氮肥过多",
+        "solution": "增加光照，支撑茎秆，减少氮肥。"
+      }
+    ]
+  },
+  {
+    "plant_id": "graptopetalum_ellen_01",
+    "basic_info": {
+      "name": "艾伦",
+      "aliases": [
+        "艾伦多肉",
+        "艾伦景天",
+        "桃之卵杂交"
+      ],
+      "scientific_name": "Graptopetalum amethystinum 'Ellen'（园艺艾伦）",
+      "family": "景天科",
+      "genus": "风车草属",
+      "plant_type": "多年生肉质草本，叶片肥厚圆润、覆白粉，出状态呈粉紫色，易群生。",
+      "garden_fit_tag": "多肉阳台",
+      "difficulty_level": "容易（喜光耐旱，怕闷湿）",
+      "toxicity": "一般无毒，对宠物安全。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/graptopetalum_ellen_main.jpg",
+        "caption": "艾伦主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "充足全日照，每日 4–6 小时直射；光照不足徒长褪色。",
+        "ideal_location": "南向阳台、露台，室外避雨处。"
+      },
+      "watering": {
+        "strategy": "干透浇透，宁干勿湿",
+        "actionable_steps": "1) 盆土完全干透再浇；2) 春秋生长季约 7–10 天一次；3) 夏季高温断水或沿盆边少量给水，冬季控水。",
+        "humidity_warning": "忌闷湿，夏季高温高湿极易黑腐烂叶，需通风遮雨。"
+      },
+      "temperature": {
+        "optimal_range": "10–25℃",
+        "min_limit": "0℃ 以下需移入室内，-3℃ 以下冻伤。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "春秋生长季每月一次稀薄多肉专用肥，夏冬停肥。",
+      "repotting_and_soil": "颗粒土为主：赤玉土:火山岩:泥炭=5:3:2，盆底多垫颗粒，用小盆控型。",
+      "pruning": "徒长时砍头重新扦插，摘心促群生；撸下叶片可叶插繁殖。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "叶片变绿拉长",
+        "cause": "光照不足",
+        "solution": "逐渐增加日照，控水。"
+      },
+      {
+        "symptom": "叶片化水发黑",
+        "cause": "高温高湿积水",
+        "solution": "断水、移通风阴凉处，挖除腐烂部分。"
+      },
+      {
+        "symptom": "叶面白粉脱落",
+        "cause": "触碰或喷水过多",
+        "solution": "避免频繁触摸与喷叶，白粉会自然再生。"
+      }
+    ]
+  },
+  {
+    "plant_id": "sedum_dasyphyllum_01",
+    "basic_info": {
+      "name": "姬星美人",
+      "aliases": [
+        "姬星美人多肉",
+        "小星美人"
+      ],
+      "scientific_name": "Sedum dasyphyllum L.",
+      "family": "景天科",
+      "genus": "景天属",
+      "plant_type": "多年生小型肉质草本，叶微小密集、覆白粉呈蓝绿色，匍匐成垫状，易爆盆。",
+      "garden_fit_tag": "多肉铺面",
+      "difficulty_level": "容易（耐旱喜光，怕积水）",
+      "toxicity": "无毒，对宠物安全。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/sedum_dasyphyllum_main.jpg",
+        "caption": "姬星美人主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "充足光照，光照足则紧凑、叶色泛粉；缺光则松散徒长。",
+        "ideal_location": "南向阳台、多肉拼盆、微型盆景铺面。"
+      },
+      "watering": {
+        "strategy": "干透浇透，控水为主",
+        "actionable_steps": "1) 盆土干透再浇，春秋约 10 天一次；2) 夏季高温减少浇水；3) 冬季低温保持干燥。",
+        "humidity_warning": "叶片密贴土面，闷湿易腐烂，需通风与颗粒土。"
+      },
+      "temperature": {
+        "optimal_range": "10–25℃",
+        "min_limit": "0℃ 以下移入室内。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "生长季每月一次极稀薄液肥即可，过多易徒长。",
+      "repotting_and_soil": "高颗粒土：颗粒:泥炭=7:3，浅盆铺面用。",
+      "pruning": "过长枝条剪短扦插，剪下即插易活；定期清理枯叶。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "茎叶徒长松散",
+        "cause": "光照不足或水分过多",
+        "solution": "增加日照并控水。"
+      },
+      {
+        "symptom": "底部茎秆发黑",
+        "cause": "闷湿烂茎",
+        "solution": "剪取健康顶端重新扦插，改善通风。"
+      },
+      {
+        "symptom": "叶色变淡不紧凑",
+        "cause": "光照不足",
+        "solution": "移至全日照处。"
+      }
+    ]
+  },
+  {
+    "plant_id": "crassula_perforata_01",
+    "basic_info": {
+      "name": "钱串",
+      "aliases": [
+        "钱串景天",
+        "星乙女",
+        "串钱景天"
+      ],
+      "scientific_name": "Crassula perforata 'Variegata'（斑叶钱串）",
+      "family": "景天科",
+      "genus": "青锁龙属",
+      "plant_type": "多年生肉质亚灌木，叶片对生成串如铜钱，斑叶品种叶缘带黄白锦，茎直立易分枝。",
+      "garden_fit_tag": "多肉阳台",
+      "difficulty_level": "容易（喜光耐旱）",
+      "toxicity": "一般无毒，但建议避免宠物啃食。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/crassula_perforata_main.jpg",
+        "caption": "钱串主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "充足光照，光照足叶缘锦斑明显、株型紧凑。",
+        "ideal_location": "南向或东向阳台，室外避雨通风处。"
+      },
+      "watering": {
+        "strategy": "干透浇透",
+        "actionable_steps": "1) 盆土干透再浇透；2) 春秋 7–10 天一次；3) 夏季高温控水通风，冬季少水。",
+        "humidity_warning": "忌闷湿，夏季高温湿热易烂茎。"
+      },
+      "temperature": {
+        "optimal_range": "15–26℃",
+        "min_limit": "5℃ 以上越冬为宜，0℃ 以下易冻伤。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "春秋每月一次稀薄液肥，夏冬停肥。",
+      "repotting_and_soil": "颗粒土为主：颗粒:泥炭=6:4，小盆控型，盆底垫陶粒。",
+      "pruning": "过高时剪顶促分枝，剪下茎段晾干后扦插繁殖。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "茎秆软腐发黑",
+        "cause": "浇水过多闷湿",
+        "solution": "切除腐烂部分，晾干后重插，控水通风。"
+      },
+      {
+        "symptom": "叶片间距拉长徒长",
+        "cause": "光照不足",
+        "solution": "增加日照，适当控水。"
+      },
+      {
+        "symptom": "锦斑变绿",
+        "cause": "光照不足",
+        "solution": "移至光照充足处。"
+      }
+    ]
+  },
+  {
+    "plant_id": "aeonium_arboreum_01",
+    "basic_info": {
+      "name": "黑法师",
+      "aliases": [
+        "紫叶莲花掌",
+        "黑法师多肉",
+        "紫羊绒"
+      ],
+      "scientific_name": "Aeonium arboreum 'Atropurpureum'（紫叶莲花掌）",
+      "family": "景天科",
+      "genus": "莲花掌属",
+      "plant_type": "肉质亚灌木，茎直立分枝，莲座状叶盘紫黑发亮，是辨识度极高的多肉。",
+      "garden_fit_tag": "多肉阳台",
+      "difficulty_level": "中等（夏休眠，怕闷热）",
+      "toxicity": "一般无毒，避免宠物大量啃食。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/aeonium_arboreum_main.jpg",
+        "caption": "黑法师主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "充足光照，光照足叶色紫黑、叶盘紧凑；夏季休眠期需遮阴。",
+        "ideal_location": "南向阳台、露台，夏季移至通风半阴处。"
+      },
+      "watering": {
+        "strategy": "干透浇透，夏季严格控水",
+        "actionable_steps": "1) 春秋生长季干透浇透约 7–10 天一次；2) 夏季休眠期断水或极少给水；3) 冬季低温控水。",
+        "humidity_warning": "夏季高温休眠，闷湿极易烂茎烂叶盘，务必通风遮雨。"
+      },
+      "temperature": {
+        "optimal_range": "10–25℃",
+        "min_limit": "5℃ 以上越冬，0℃ 以下冻伤。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "春秋生长季每月一次稀薄液肥，夏冬停肥。",
+      "repotting_and_soil": "颗粒土：颗粒:泥炭=6:4，盆底多垫颗粒，透气为先。",
+      "pruning": "徒长或下部落叶时可砍头重插；剪下头部晾干伤口后扦插。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "叶盘变小发软",
+        "cause": "夏季休眠正常现象或积水",
+        "solution": "夏季断水通风，勿误判为缺水。"
+      },
+      {
+        "symptom": "茎基部发黑腐烂",
+        "cause": "闷湿积水",
+        "solution": "切除腐烂部位，晾干后重插。"
+      },
+      {
+        "symptom": "叶色发绿",
+        "cause": "光照不足",
+        "solution": "增加日照。"
+      }
+    ]
+  },
+  {
+    "plant_id": "portulacaria_afra_01",
+    "basic_info": {
+      "name": "金枝玉叶",
+      "aliases": [
+        "马齿苋树",
+        "银杏木",
+        "金枝玉叶盆景"
+      ],
+      "scientific_name": "Portulacaria afra Jacq.",
+      "family": "马齿苋科",
+      "genus": "马齿苋属",
+      "plant_type": "肉质灌木，茎红褐有光泽，叶片小而圆厚对生，极易造型成盆景。",
+      "garden_fit_tag": "多肉盆景",
+      "difficulty_level": "容易（耐旱耐修剪）",
+      "toxicity": "无毒，对宠物安全。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/portulacaria_afra_main.jpg",
+        "caption": "金枝玉叶主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "全日照最佳，光照足茎红、叶紧凑；耐半阴但易徒长。",
+        "ideal_location": "南向阳台、窗台、盆景台。"
+      },
+      "watering": {
+        "strategy": "干透浇透",
+        "actionable_steps": "1) 盆土干透再浇透；2) 春秋 7–10 天一次；3) 夏季高温适当控水，冬季低温少水。",
+        "humidity_warning": "耐旱怕涝，盆土积水必烂根；喜通风。"
+      },
+      "temperature": {
+        "optimal_range": "15–28℃",
+        "min_limit": "5℃ 以上越冬，0℃ 以下冻伤落叶。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "生长季每月一次稀薄复合肥，盆景控型可减少氮肥。",
+      "repotting_and_soil": "疏松颗粒土：颗粒:泥炭=6:4，盆景用浅盆配铝线造型。",
+      "pruning": "耐重剪，随时摘心打顶促分枝造型；剪口会萌发新枝。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "大量落叶",
+        "cause": "低温或浇水过多",
+        "solution": "移至温暖处，控水，检查根系。"
+      },
+      {
+        "symptom": "枝条徒长细弱",
+        "cause": "光照不足",
+        "solution": "增加日照并修剪。"
+      },
+      {
+        "symptom": "茎干发软",
+        "cause": "烂根",
+        "solution": "脱盆修根，晾干后换新土重栽。"
+      }
+    ]
+  },
+  {
+    "plant_id": "tradescantia_navicularis_01",
+    "basic_info": {
+      "name": "重扇",
+      "aliases": [
+        "重扇紫露草",
+        "叠叶紫露草",
+        "船叶紫露草"
+      ],
+      "scientific_name": "Tradescantia navicularis Ortgies",
+      "family": "鸭跖草科",
+      "genus": "重扇属",
+      "plant_type": "多年生肉质草本，叶片船形肥厚、层层叠抱如扇，茎匍匐，日照足叶面泛紫红。",
+      "garden_fit_tag": "多肉垂吊",
+      "difficulty_level": "容易（喜光耐旱）",
+      "toxicity": "接触汁液可能刺激皮肤，建议戴手套修剪；避免宠物啃食。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/tradescantia_navicularis_main.jpg",
+        "caption": "重扇主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "充足光照，光照足叶片紧凑、尖端泛紫红；缺光则松散变绿。",
+        "ideal_location": "南向或东向阳台、垂吊盆、多肉拼盆。"
+      },
+      "watering": {
+        "strategy": "干透浇透",
+        "actionable_steps": "1) 盆土干透再浇；2) 春秋 7–10 天一次；3) 夏季高温控水通风，冬季少水。",
+        "humidity_warning": "忌闷湿，叶片密集积水易腐。"
+      },
+      "temperature": {
+        "optimal_range": "15–28℃",
+        "min_limit": "5℃ 以上越冬。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "生长季每月一次稀薄液肥，夏冬停肥。",
+      "repotting_and_soil": "颗粒土：颗粒:泥炭=6:4，浅盆或垂吊盆。",
+      "pruning": "过长枝条剪短扦插，剪下茎段晾干后插入土中即可生根。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "叶片发软透明化水",
+        "cause": "浇水过多闷湿",
+        "solution": "断水通风，剪除腐烂部分。"
+      },
+      {
+        "symptom": "徒长稀疏",
+        "cause": "光照不足",
+        "solution": "增加日照并修剪扦插。"
+      },
+      {
+        "symptom": "叶面紫红色褪去",
+        "cause": "光照不足",
+        "solution": "移至全日照处。"
+      }
+    ]
+  },
+  {
+    "plant_id": "haworthia_cooperi_01",
+    "basic_info": {
+      "name": "玉露",
+      "aliases": [
+        "冰灯玉露",
+        "玉露多肉",
+        "OB-1 玉露"
+      ],
+      "scientific_name": "Haworthia cooperi 'OB-1'（玉露园艺品种）",
+      "family": "阿福花科",
+      "genus": "十二卷属",
+      "plant_type": "多年生肉质草本，叶片半透明窗面晶莹如露，紧凑莲座状，是十二卷属经典品种。",
+      "garden_fit_tag": "多肉窗面",
+      "difficulty_level": "中等（喜散射光，怕暴晒）",
+      "toxicity": "无毒，对宠物安全。"
+    },
+    "media": {
+      "cover_image": {
+        "url": "./images/haworthia_cooperi_main.jpg",
+        "caption": "玉露主图"
+      },
+      "gallery": []
+    },
+    "environment_requirements": {
+      "light": {
+        "description": "明亮散射光或柔和晨光，忌强光直射，暴晒会灼伤窗面变灰褐。",
+        "ideal_location": "东向窗台、室内明亮处、多肉闷养箱。"
+      },
+      "watering": {
+        "strategy": "干透浇透，宁干勿湿",
+        "actionable_steps": "1) 盆土干透再浇透；2) 春秋 10–14 天一次；3) 夏季高温控水通风，冬季低温少水。",
+        "humidity_warning": "喜通风，忌长期闷湿；高湿不透气易烂根，闷养需间歇通风。"
+      },
+      "temperature": {
+        "optimal_range": "15–25℃",
+        "min_limit": "5℃ 以上越冬，0℃ 以下冻伤。"
+      }
+    },
+    "care_and_maintenance": {
+      "fertilization": "春秋每月一次极稀薄液肥，夏冬停肥，忌浓肥。",
+      "repotting_and_soil": "颗粒土为主：赤玉土:鹿沼土:泥炭=5:3:2，深盆利于肉质根伸展。",
+      "pruning": "剪除干枯老叶；分株繁殖，侧芽长到 3–4 片叶时可掰下另行栽种。"
+    },
+    "troubleshooting": [
+      {
+        "symptom": "窗面发灰变浑浊",
+        "cause": "强光暴晒",
+        "solution": "移至散射光处，新叶可恢复。"
+      },
+      {
+        "symptom": "叶片变软发黄",
+        "cause": "浇水过多烂根",
+        "solution": "脱盆检查根系，切除烂根晾干后重栽。"
+      },
+      {
+        "symptom": "株型松散不紧凑",
+        "cause": "光照不足",
+        "solution": "增加柔和光照。"
       }
     ]
   }

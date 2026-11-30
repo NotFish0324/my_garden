@@ -303,6 +303,30 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
 .pickitem:active{background:var(--g50)}
 .pickempty{padding:8px 10px;font-size:12px;color:var(--faint)}
 
+/* ===================== 页内查找 ===================== */
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.find-toggle{width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+  font-size:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:.15s}
+.find-toggle:hover{background:rgba(255,255,255,.3)}
+.find-toggle.on{background:#fff;color:var(--g800)}
+.findbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:rgba(255,255,255,.14);border-radius:12px;padding:6px 8px}
+.findbar[hidden]{display:none}
+.findbar input{flex:1 1 130px;min-width:0;padding:7px 10px;border-radius:9px;
+  border:1.5px solid transparent;background:#fff;color:var(--txt);font-size:13px}
+.findbar input:focus{outline:none;border-color:var(--g500)}
+.findcount{font-size:12px;color:#eafff2;font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+.findbtn{position:relative;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.2);
+  color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.findbtn::after{content:'';position:absolute;inset:-7px}
+.findbtn:hover{background:rgba(255,255,255,.34)}
+.findhint{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+.findhint:empty{display:none}
+.findjump{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff}
+.findjump:hover{background:rgba(255,255,255,.36)}
+mark.find-hit{background:#ffe98a;color:inherit;border-radius:2px;padding:0 1px}
+mark.find-hit.cur{background:#ff9f43;color:#3a2400}
+
 /* ===================== 响应式 ===================== */
 @media (max-width:640px){
   .app-inner{padding:10px 10px;gap:6px}
@@ -314,6 +338,10 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
   .pcard .cover{height:118px}
   .row2,.row3,.d-grid{grid-template-columns:1fr}
   main{padding:12px 12px 40px}
+  .find-toggle{width:32px;height:32px}
+  .findbar{gap:5px;padding:5px 6px}
+  .findbar input{font-size:12.5px;flex:1 1 90px}
+  .findcount{min-width:36px}
 }
 </style>
 </head>
@@ -321,13 +349,24 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
 
 <header class="app">
   <div class="app-inner">
-    <div class="logo">🌿 我的花园</div>
+    <div class="toprow">
+      <div class="logo">🌿 我的花园</div>
+      <button class="find-toggle" id="findToggle" aria-label="页内查找" title="页内查找">🔍</button>
+    </div>
     <nav class="navtabs" id="navtabs">
       <button class="ntab active" data-view="stream">⚡ 待办中心 <span class="cnt" id="nav-stream-cnt"></span></button>
       <button class="ntab" data-view="garden">📖 我的花园</button>
       <button class="ntab" data-view="zones">🏡 区域看板</button>
       <button class="ntab" data-view="lab">🔬 应急&科研</button>
     </nav>
+    <div class="findbar" id="findbar" hidden>
+      <input id="findInput" type="search" placeholder="页内查找…" autocomplete="off" enterkeyhint="search">
+      <span class="findcount" id="findCount">0/0</span>
+      <button class="findbtn" id="findPrev" aria-label="上一个">↑</button>
+      <button class="findbtn" id="findNext" aria-label="下一个">↓</button>
+      <button class="findbtn" id="findClose" aria-label="关闭">✕</button>
+      <div class="findhint" id="findHint"></div>
+    </div>
   </div>
 </header>
 
@@ -846,6 +885,7 @@ function renderAll(){
   renderStream();
   renderEmergency();
   renderResearch();
+  findRefresh();
 }
 function renderCounts(){
   const planted = members.filter(m => m.status === 'planted').length;
@@ -1929,21 +1969,270 @@ function submitResearch(){
 }
 
 /* =====================================================================
+ * 页内查找（仿浏览器 Ctrl+F）
+ *   · 只高亮当前可见页签/子页签；其他页签只统计数量，点击提示才跳转
+ *   · 关闭方式：× / 点查找条以外空白 / 再点放大镜（不依赖 ESC）
+ * ===================================================================== */
+const FIND_LABEL = { stream:'待办中心', garden:'我的花园', zones:'区域看板', lab:'应急&科研' };
+const FIND = { open:false, term:'', recs:[], marks:[], cur:-1, timer:0, enterAt:0 };
+const FIND_SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT','INPUT','TEXTAREA','SELECT','OPTION']);
+
+/* 可见内容根节点：含子页签的页签只取当前显示的子页签 */
+function findRoots(viewEl){
+  if(!viewEl) return [];
+  if(viewEl.querySelector('.subview')){
+    const act = viewEl.querySelector('.subview.active');
+    return act ? [act] : [];
+  }
+  return [viewEl];
+}
+
+/* 收集可高亮的文本节点，跳过表单控件/脚本/自身标记 */
+function findTextNodes(root){
+  const out = [];
+  if(!root) return out;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(FIND_SKIP.has(p.nodeName) || p.isContentEditable) return NodeFilter.FILTER_REJECT;
+      if(p.closest('.findbar, mark.find-hit')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  let n;
+  while((n = walker.nextNode())) out.push(n);
+  return out;
+}
+
+function countOcc(text, term){
+  if(!term) return 0;
+  const hay = text.toLowerCase(), needle = term.toLowerCase();
+  let count = 0, i = 0;
+  while((i = hay.indexOf(needle, i)) !== -1){ count++; i += needle.length; }
+  return count;
+}
+
+/* 还原所有 <mark>，DOM 不留痕 */
+function clearFind(){
+  FIND.recs.forEach(rec => {
+    const first = rec.first;
+    if(!first || !first.isConnected) return;
+    const parent = first.parentNode;
+    if(!parent) return;
+    parent.replaceChild(document.createTextNode(rec.text), first);
+    rec.nodes.slice(1).forEach(n => { if(n.parentNode) n.parentNode.removeChild(n); });
+  });
+  FIND.recs = [];
+  FIND.marks = [];
+  FIND.cur = -1;
+}
+
+function wrapHits(nodes, term){
+  const marks = [];
+  if(!term) return marks;
+  const needle = term.toLowerCase();
+  nodes.forEach(node => {
+    const text = node.nodeValue;
+    const hay = text.toLowerCase();
+    let idx = hay.indexOf(needle);
+    if(idx === -1) return;
+    const parent = node.parentNode;
+    if(!parent) return;
+    const frag = document.createDocumentFragment();
+    const parts = [];
+    let pos = 0;
+    while(idx !== -1){
+      if(idx > pos){
+        const t = document.createTextNode(text.slice(pos, idx));
+        frag.appendChild(t); parts.push(t);
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'find-hit';
+      mark.textContent = text.slice(idx, idx + needle.length);
+      frag.appendChild(mark); parts.push(mark);
+      marks.push(mark);
+      pos = idx + needle.length;
+      idx = hay.indexOf(needle, pos);
+    }
+    if(pos < text.length){
+      const t = document.createTextNode(text.slice(pos));
+      frag.appendChild(t); parts.push(t);
+    }
+    parent.replaceChild(frag, node);
+    FIND.recs.push({ first: parts[0], nodes: parts, text });
+  });
+  return marks;
+}
+
+function paintCur(){
+  FIND.marks.forEach((m, i) => m.classList.toggle('cur', i === FIND.cur));
+}
+
+function scrollToCur(){
+  const m = FIND.marks[FIND.cur];
+  if(m) m.scrollIntoView({ block:'center', behavior:'smooth' });
+}
+
+/* 其他页签命中提示：不自动跳转，点击才切换 */
+function renderFindHint(activeView){
+  const hint = $('#findHint');
+  if(!hint) return;
+  hint.innerHTML = '';
+  if(!FIND.term) return;
+  const activeId = activeView ? activeView.id : '';
+  let others = 0;
+  $$('.view').forEach(v => {
+    if(v.id === activeId) return;
+    const n = findRoots(v).reduce((sum, root) =>
+      findTextNodes(root).reduce((s, node) => s + countOcc(node.nodeValue, FIND.term), sum), 0);
+    if(!n) return;
+    others += n;
+    const key = v.id.replace(/^view-/, '');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'findjump';
+    btn.dataset.view = key;
+    btn.textContent = (FIND_LABEL[key] || key) + ' ' + n;
+    hint.appendChild(btn);
+  });
+  if(!others && !FIND.marks.length){
+    hint.textContent = '未找到“' + FIND.term + '”';
+  }
+}
+
+function applyFind(scroll, keepIdx){
+  clearFind();
+  const viewEl = $('.view.active');
+  const marks = [];
+  if(FIND.term && viewEl){
+    findRoots(viewEl).forEach(root => {
+      marks.push(...wrapHits(findTextNodes(root), FIND.term));
+    });
+  }
+  FIND.marks = marks;
+  if(!marks.length) FIND.cur = -1;
+  else if(typeof keepIdx === 'number' && keepIdx >= 0 && keepIdx < marks.length) FIND.cur = keepIdx;
+  else FIND.cur = 0;
+  const countEl = $('#findCount');
+  if(countEl) countEl.textContent = (marks.length ? FIND.cur + 1 : 0) + '/' + marks.length;
+  renderFindHint(viewEl);
+  paintCur();
+  if(scroll && FIND.cur >= 0) scrollToCur();
+}
+
+function setCur(d){
+  const n = FIND.marks.length;
+  if(!n) return;
+  FIND.cur = ((FIND.cur + d) % n + n) % n;
+  const countEl = $('#findCount');
+  if(countEl) countEl.textContent = (FIND.cur + 1) + '/' + n;
+  paintCur();
+  scrollToCur();
+}
+
+function openFind(){
+  FIND.open = true;
+  const bar = $('#findbar'), btn = $('#findToggle'), input = $('#findInput');
+  if(bar) bar.hidden = false;
+  if(btn) btn.classList.add('on');
+  if(FIND.term) applyFind(true, 0);
+  if(input) input.focus();
+}
+
+function closeFind(){
+  FIND.open = false;
+  const bar = $('#findbar'), btn = $('#findToggle'), input = $('#findInput');
+  const countEl = $('#findCount'), hint = $('#findHint');
+  if(bar) bar.hidden = true;
+  if(btn) btn.classList.remove('on');
+  clearFind();
+  if(countEl) countEl.textContent = '0/0';
+  if(hint) hint.innerHTML = '';
+  if(input) input.blur();
+}
+
+/* 数据或 DOM 重渲染后重放高亮（不滚动、保留当前项） */
+function findRefresh(){
+  if(!FIND.open || !FIND.term) return;
+  applyFind(false, FIND.cur);
+}
+
+/* 切换页签/子页签后重算 */
+function findOnViewChange(){
+  if(!FIND.open || !FIND.term) return;
+  applyFind(true, 0);
+}
+
+function bindFind(){
+  const input = $('#findInput'), bar = $('#findbar'), toggle = $('#findToggle'), hint = $('#findHint');
+  if(!input || !bar || !toggle) return;
+  const run = () => {
+    if(!FIND.open) return;
+    FIND.term = input.value.trim();
+    FIND.cur = 0;
+    applyFind(true, 0);
+  };
+  input.addEventListener('input', () => {
+    clearTimeout(FIND.timer);
+    FIND.timer = setTimeout(run, 120);
+  });
+  input.addEventListener('search', () => {
+    clearTimeout(FIND.timer);
+    if(Date.now() - FIND.enterAt < 400) return;   // Enter 已处理成「下一项」
+    run();
+  });
+  $('#findNext').addEventListener('click', () => setCur(1));
+  $('#findPrev').addEventListener('click', () => setCur(-1));
+  $('#findClose').addEventListener('click', closeFind);
+  toggle.addEventListener('click', () => { FIND.open ? closeFind() : openFind(); });
+  if(hint){
+    hint.addEventListener('click', e => {
+      const b = e.target.closest('.findjump');
+      if(b) switchView(b.dataset.view);
+    });
+  }
+  /* 点查找条以外的空白处关闭；点页签/按钮等交互元素不算空白处，保持打开以便重算 */
+  document.addEventListener('click', e => {
+    if(!FIND.open) return;
+    if(e.target.closest('#findbar, #findToggle, #navtabs, #subtabs')) return;
+    if(e.target.closest('button, a, input, select, textarea, label, [onclick], .pcard')) return;
+    closeFind();
+  });
+  document.addEventListener('keydown', e => {
+    if(!FIND.open) return;
+    if(e.key === 'Enter' && document.activeElement === input){
+      e.preventDefault();
+      clearTimeout(FIND.timer);
+      FIND.enterAt = Date.now();
+      if(input.value.trim() !== FIND.term) run();
+      else setCur(e.shiftKey ? -1 : 1);
+    } else if(e.key === 'Escape'){
+      closeFind();
+    }
+  });
+}
+
+/* =====================================================================
  * 视图 / 子视图切换
  * ===================================================================== */
 function switchView(v){
   $$('#navtabs .ntab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   $$('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+  findOnViewChange();
 }
 function switchSub(s){
   $$('#subtabs .stab').forEach(b => b.classList.toggle('active', b.dataset.sub === s));
   $$('#view-garden .subview').forEach(el => el.classList.toggle('active', el.id === 'sub-' + s));
+  findOnViewChange();
 }
 function bindEvents(){
   $('#navtabs').addEventListener('click', e => { const b = e.target.closest('.ntab'); if(b) switchView(b.dataset.view); });
   $('#subtabs').addEventListener('click', e => { const b = e.target.closest('.stab'); if(b) switchSub(b.dataset.sub); });
   $('#overlay').addEventListener('click', e => { if(e.target.id === 'overlay') closeModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+  bindFind();
 }
 function registerSW(){
   if(!('serviceWorker' in navigator)) return;

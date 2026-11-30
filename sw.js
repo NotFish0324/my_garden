@@ -6,7 +6,7 @@
  *   3) 页面导航 Network-First，断网回退缓存的 index.html
  *   4) 天气接口 Network-First，断网回退最近一次结果
  * ===================================================================== */
-const VERSION = "garden-sw-v11";
+const VERSION = "garden-sw-v12";
 const SHELL_CACHE = VERSION + "-shell";
 /* 图片缓存名固定，不随 SW 版本变化：
    升版本时绝不能把手机上几十 MB 的图片缓存全部作废 */

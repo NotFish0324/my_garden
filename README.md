@@ -4,7 +4,7 @@
 
 This project grew out of a real 200㎡ garden. Notes, group chats and scraps of paper could no longer hold it all, so it became an app instead. Everything runs in your browser: no sign-up, no install package, no subscription, no ads — and your records stay on your own phone.
 
-**Open the link → tap "Add to Home Screen" → you have a garden app.** It keeps working offline, and the encyclopedia of 221 plants is always one tap away.
+**Open [notfish0324.github.io/my_garden](https://notfish0324.github.io/my_garden/) → tap "Add to Home Screen" → you have a garden app.** It keeps working offline, and the encyclopedia of 221 plants is always one tap away.
 
 If it helps you too, a ⭐ or a share with another plant lover is the best thank-you I could ask for.
 
@@ -14,13 +14,14 @@ If it helps you too, a ⭐ or a share with another plant lover is the best thank
 
 ## Why this exists
 
-A garden really only asks for three things — and it should still work with no signal:
+A 200㎡ garden really only asks for four things — and it should still work with no signal:
 
-- **What to do today** — watering / fertilizing / pest treatment, grouped by physical zone
-- **What the plant is** — structured encyclopedia entries (light, water, soil, toxicity, common diseases)
-- **What went wrong** — pest outbreaks and "why won't it bloom" experiments, tracked over time
+- **What to do today** — watering / fertilizing / pest treatment, with overdue, due-today and upcoming at a glance (Todo center)
+- **What the plant is** — structured encyclopedia entries: light, water, soil, toxicity, common diseases (My garden)
+- **Where it lives and how that zone is cared for** — hydroponics, indoor pots, north balcony and outdoor yard each keep their own rhythm, editable at any time (Zone board)
+- **What went wrong** — pest outbreaks and "why won't it bloom" experiments, tracked over time (Emergency & research)
 
-Technically it stays just as light: no build step, no framework, no server — edit a line and refresh.
+Technically it stays just as light: no build step, no framework, no server. The whole app is just `index.html`, `sw.js`, `manifest.json` plus `data/` and `images/` — built through **vibe coding with Trae**: I describe a real need from the garden, the AI writes the code, I try it on my phone and we iterate. That is why you will not find a single Python script or build config in this repo — the app does not need them.
 
 ## Highlights
 
@@ -32,6 +33,7 @@ Technically it stays just as light: no build step, no framework, no server — e
 | **Scheduling engine** | Per-plant, per-task due dates; alternating fertilizer cycles; overdue / today / soon levels; back-dated check-ins; undo. |
 | **Zone board** | Physical zones (hydroponics, indoor pots, north balcony, outdoor yard, whole-garden) each own their own rules. |
 | **Page find** | A browser-style `Ctrl+F` for phones: highlights the current tab, counts matches on other tabs without hijacking them. |
+| **Vibe coded** | Built conversationally with Trae; the repo ships only the static files the app needs — no Python, no build config. |
 
 ## The four modules
 
@@ -44,7 +46,20 @@ Technically it stays just as light: no build step, no framework, no server — e
 
 ## Getting started
 
-### 1. Run it
+### 1. Use it right away (recommended)
+
+Open this URL in any phone or desktop browser:
+
+**👉 https://notfish0324.github.io/my_garden/**
+
+Then turn it into an app on your home screen:
+
+- **Android / Chrome**: menu → *Add to Home screen*
+- **iOS / Safari**: share sheet → *Add to Home Screen*
+
+After the first online launch the app shell is cached and the garden works offline. Plant photos are cached on demand, so scroll through the garden once while online.
+
+### 2. Run it locally (development / self-hosting)
 
 The app **must be served over HTTP** (or `localhost`) — opening `index.html` via `file://` blocks the `fetch()` of the plant dictionary.
 
@@ -57,34 +72,22 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-### 2. Install as an app
-
-- **Android / Chrome**: menu → *Add to Home screen*
-- **iOS / Safari**: share sheet → *Add to Home Screen*
-
-After the first online launch the app shell is cached and the garden works offline. Plant photos are cached on demand, so scroll through the garden once while online.
-
 ## Project layout
 
 ```text
-my_garden/
-├── index.html                  # the whole app (UI + logic + styles)
-├── sw.js                       # service worker (app shell / images / dictionary)
-├── manifest.json               # PWA manifest
+my_garden/                        # only the static files the app needs
+├── index.html                    # the whole app (UI + logic + styles)
+├── sw.js                         # service worker (app shell / images / dictionary)
+├── manifest.json                 # PWA manifest
 ├── data/
-│   └── plants.json             # static encyclopedia, 221 entries (read-only at runtime)
-├── images/
-│   ├── *_main.jpg              # cover photos (full size, used in the detail sheet)
-│   ├── icon-*.png              # PWA icons
-│   └── thumbs/                 # 420px thumbnails used by the card grid
-├── docs_merged/                # generated Markdown exports, grouped by plant type
-├── docs_incremental/           # generated one-plant notes for note-taking tools
-├── add_plant.py                # incremental "add a plant" CLI (offline knowledge base)
-├── plant_scraper.py            # Wikipedia / Wikimedia scraper used to bootstrap the data
-├── _build_kb.py                # regenerates plant_kb.py from the curated dataset
-├── plant_kb.py                 # generated Python mirror of the encyclopedia
-└── convert_json_to_merged_md.py# exports plants.json to docs_merged/*.md
+│   └── plants.json               # static encyclopedia, 221 entries (read-only at runtime)
+└── images/
+    ├── *_main.jpg                # cover photos (full size, used in the detail sheet)
+    ├── icon-*.png                # PWA icons
+    └── thumbs/                   # 420px thumbnails used by the card grid
 ```
+
+The Python scripts used to prepare the data, plus `docs_merged/` and `docs_incremental/`, stay on my machine and are not published (see *Local toolchain* below).
 
 ## Data model
 
@@ -167,7 +170,9 @@ Two deliberate rules keep mobile users from re-downloading dozens of megabytes:
 
 After editing `index.html`, bump `VERSION` in `sw.js` so installed clients pick up the new shell.
 
-## Toolchain
+## Local toolchain (not published)
+
+The repo ships the app only. These Python scripts live on my machine to prepare the data; they are **not in the GitHub repo** and the running app never touches them:
 
 | Script | Purpose |
 |---|---|
@@ -177,7 +182,7 @@ After editing `index.html`, bump `VERSION` in `sw.js` so installed clients pick 
 | `python convert_json_to_merged_md.py` | Export `plants.json` into themed Markdown bundles under `docs_merged/`. |
 | `_check.py`, `_check_kb.py`, `_verify.py`, `_dedup_json.py`, `_fetch_missing_images.py` | Maintenance helpers: schema/size validation, duplicate pruning, missing-image fetching. |
 
-### Adding a plant
+### Adding a plant (local workflow)
 
 1. `python add_plant.py 新品名` (add `--online` if it is not in the offline base).
 2. Check `data/plants.json` and the generated `images/<slug>_main.jpg`.
